@@ -1,0 +1,30 @@
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#ffeaa7;
+    font-family:Arial;
+    transition:0.5s;
+}
+
+.card{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 0 20px rgba(0,0,0,0.2);
+}
+
+#emoji{
+    font-size:80px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    background:#0984e3;
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+}

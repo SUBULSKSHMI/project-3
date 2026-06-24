@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mood Generator</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Verdana, sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#0f172a;
+transition:1s;
+overflow:hidden;
+}
+
+.container{
+text-align:center;
+padding:40px;
+width:400px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(15px);
+border-radius:25px;
+box-shadow:0 0 30px rgba(255,255,255,0.15);
+}
+
+h1{
+color:white;
+margin-bottom:20px;
+}
+
+#emoji{
+font-size:120px;
+animation:float 2s infinite ease-in-out;
+}
+
+#moodText{
+font-size:30px;
+font-weight:bold;
+color:white;
+margin:15px 0;
+}
+
+#moodQuote{
+color:#dfe6e9;
+margin-bottom:20px;
+font-style:italic;
+}
+
+button{
+padding:12px 30px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+@keyframes float{
+0%,100%{
+transform:translateY(0px);
+}
+50%{
+transform:translateY(-15px);
+}
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>🌟 Mood Generator</h1>
+
+<div id="emoji">😊</div>
+
+<div id="moodText">Happy</div>
+
+<p id="moodQuote">
+Today is a beautiful day!
+</p>
+
+<button onclick="changeMood()">
+Generate Mood 🎲
+</button>
+
+</div>
+
+<script>
+
+const moods = [
+
+{
+emoji:"😊",
+text:"Happy",
+quote:"Today is a beautiful day!",
+color:"#f6d365"
+},
+
+{
+emoji:"😎",
+text:"Cool",
+quote:"Stay calm and enjoy life.",
+color:"#84fab0"
+},
+
+{
+emoji:"😍",
+text:"Loved",
+quote:"Spread love everywhere.",
+color:"#ff9a9e"
+},
+
+{
+emoji:"🤩",
+text:"Excited",
+quote:"Something amazing is coming!",
+color:"#8fd3f4"
+},
+
+{
+emoji:"🥳",
+text:"Party Time",
+quote:"Celebrate every moment.",
+color:"#c471f5"
+},
+
+{
+emoji:"🔥",
+text:"Motivated",
+quote:"Success starts today.",
+color:"#ff6a00"
+},
+
+{
+emoji:"🌈",
+text:"Creative",
+quote:"Imagine. Create. Inspire.",
+color:"#43cea2"
+}
+
+];
+
+function changeMood(){
+
+let random =
+Math.floor(Math.random()*moods.length);
+
+document.getElementById("emoji").innerHTML =
+moods[random].emoji;
+
+document.getElementById("moodText").innerHTML =
+moods[random].text;
+
+document.getElementById("moodQuote").innerHTML =
+moods[random].quote;
+
+document.body.style.background =
+moods[random].color;
+
+}
+
+</script>
+
+</body>
+</html>
